@@ -3,6 +3,7 @@ let
   inherit (lib)
     mkOption
     optional
+    singleton
     ;
 
   inherit (lib.types)
@@ -116,5 +117,10 @@ in
 
           sops.secrets."qui/secret".owner = "qui";
         };
+
+      monitoredServices = singleton ({
+        name = "qui";
+        config = host.services.qui;
+      });
     };
 }

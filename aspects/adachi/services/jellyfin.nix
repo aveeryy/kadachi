@@ -1,5 +1,9 @@
-{ kadachi-lib, ... }:
+{ kadachi-lib, lib, ... }:
 let
+  inherit (lib)
+    singleton
+    ;
+
   inherit (kadachi-lib.http)
     mkHttpServiceOptions
     mkNginxConfiguration
@@ -27,5 +31,9 @@ in
         ];
       };
 
+      monitoredServices = singleton ({
+        name = "Jellyfin";
+        config = host.services.jellyfin;
+      });
     };
 }

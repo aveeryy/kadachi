@@ -89,5 +89,10 @@ in
             users.copyparty.extraGroups = singleton "disk-write";
           };
         };
+
+      monitoredServices = singleton ({
+        name = "Copyparty";
+        config = host.services.copyparty;
+      });
     };
 }
