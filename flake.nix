@@ -13,7 +13,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     copyparty = {
-      url = "github:9001/copyparty/v1.20.14";
+      url = "github:9001/copyparty";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     den.url = "github:denful/den";
