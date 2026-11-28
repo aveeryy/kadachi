@@ -1,4 +1,11 @@
-{ __findFile, ... }: {
+{ __findFile, lib, ... }:
+let
+  inherit (lib)
+    singleton
+    ;
+
+in
+{
   hosts.empoleon.users.avery = {
     includes = [
       <kasane/base-user>
@@ -25,7 +32,8 @@
       <kasane/web-browsers/firefox>
     ];
 
-    homeManager = { ... }: {
+    homeManager = { self', ... }: {
+      home.packages = singleton self'.packages.vaultwarden-sync;
       programs.umbriel.settings.output."eDP-1".vrr = "always";
     };
   };

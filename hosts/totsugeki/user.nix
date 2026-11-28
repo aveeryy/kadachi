@@ -1,4 +1,9 @@
-{ __findFile, ... }:
+{ __findFile, lib, ... }:
+let
+  inherit (lib)
+    singleton
+    ;
+in
 {
   hosts.totsugeki.users.avery = {
     includes = [
@@ -35,7 +40,8 @@
       <kasane/web-browsers/firefox>
     ];
 
-    homeManager = {
+    homeManager = { self', ... }: {
+      home.packages = singleton self'.packages.vaultwarden-sync;
       services.ludusavi.settings.roots = [
         {
           path = "/mnt/Datos/SteamLibrary";
