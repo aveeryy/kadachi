@@ -104,10 +104,9 @@ in
           };
         };
 
-      # TODO: enable after updating
-      # monitoredServices = singleton ({
-      #   name = "Koito";
-      #   config = host.services.koito;
-      # });
+      monitoredServices = singleton ({
+        name = "Koito";
+        config = host.services.koito;
+      });
     };
 }
