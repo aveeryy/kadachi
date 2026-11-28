@@ -81,6 +81,10 @@ in
           else
             null;
       };
+      persistentKeepalive = mkOption {
+        type = nullOr int;
+        default = null;
+      };
     };
   };
 
@@ -128,6 +132,7 @@ in
           in
           {
             inherit (host) name;
+            inherit (cfg) persistentKeepalive;
             inherit (peer) publicKey endpoint;
             allowedIPs =
               if cfg.isServerPeer || !cfg.isServerPeer && !peer.isServerPeer then
@@ -145,6 +150,7 @@ in
 
         nonKadachiPeers = [
           {
+            inherit (cfg) persistentKeepalive;
             name = "Pixel9a";
             allowedIPs = singleton "10.10.2.1/32";
             publicKey = "Y5A5iv0ukg1TQMcIdtXd+bmDxtrqHCuoEhYRmBqwkFY=";

@@ -33,6 +33,7 @@ in
         publicKey = "Miku39aWwmP/6adsxkEggSdG+ZJFjkamk0gCdZVES30=";
         # TODO
         # isServerPeer = true;
+        persistentKeepalive = 30;
       };
     };
 
