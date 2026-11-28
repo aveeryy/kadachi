@@ -1,10 +1,15 @@
 {
   __findFile,
   kadachi-lib,
+  lib,
   self,
   ...
 }:
 let
+  inherit (lib)
+    singleton
+    ;
+
   inherit (kadachi-lib)
     constants
     ;
@@ -22,6 +27,12 @@ in
           type = "wired";
           dhcp = "ipv4";
         };
+      };
+      kadachi-wg = {
+        addresses = singleton "10.10.0.2/16";
+        publicKey = "Miku39aWwmP/6adsxkEggSdG+ZJFjkamk0gCdZVES30=";
+        # TODO
+        # isServerPeer = true;
       };
     };
 

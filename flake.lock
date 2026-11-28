@@ -974,11 +974,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1795814829,
-        "narHash": "sha256-BVkhF3uX2XeW7EgbkVsVlyMKC59Ev7Vyfjz4yRMEDQQ=",
+        "lastModified": 1795867649,
+        "narHash": "sha256-uUufyDgTg2KJpg0Ea9lbYZrMO0Y0EbGhVdcILh/0qXk=",
         "ref": "refs/heads/main",
-        "rev": "a709050bcc71324ac415742cbfa1481ae105d3f5",
-        "revCount": 55,
+        "rev": "8fd231585ee9e1833d1f70e0c7f2a01aac34f281",
+        "revCount": 56,
         "type": "git",
         "url": "ssh://forgejo@git.rcia.dev:2222/Avery/kadachi-secrets.git"
       },
