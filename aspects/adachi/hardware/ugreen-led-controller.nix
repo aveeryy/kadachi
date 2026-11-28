@@ -72,6 +72,7 @@
             stdenv,
             fetchFromGitHub,
             kernel,
+            kernelModuleMakeFlags,
           }:
           stdenv.mkDerivation {
             pname = "led-ugreen";
@@ -80,18 +81,27 @@
             src = fetchFromGitHub {
               owner = "miskcoo";
               repo = "ugreen_leds_controller";
-              rev = "d6c3b3d7c74a68851e6cf71433aa9a7c313cda22";
-              hash = "sha256-gNEjk2wN9GmeWtVQnVDvWtYxjmbKe3N0tTbwoIy3MYk=";
+              rev = "f0fcd8192abdd92244aba9f6f0d10572f5561380";
+              hash = "sha256-rhU/1ZPoMvlK1uR0pceA3yLsGYWC6NmLel2Psysbh9c=";
             };
 
             sourceRoot = "source/kmod";
 
             nativeBuildInputs = kernel.moduleBuildDependencies;
 
-            makeFlags = [
+            installTargets = [ "modules_install" ];
+
+            makeFlags = kernelModuleMakeFlags ++ [
               "KERNELRELEASE=${kernel.modDirVersion}"
               "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-              "INSTALL_MOD_PATH=$(out)"
+              "INSTALL_MOD_PATH=${placeholder "out"}"
+              "INSTALL_MOD_DIR=updates"
+            ];
+
+            installFlags = [
+              "-C"
+              "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+              "M=$(PWD)"
             ];
           }
         ) { })
