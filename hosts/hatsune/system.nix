@@ -72,6 +72,7 @@ in
         <megurine/requires/secure-boot>
 
         <adachi/hardware/ugreen-led-controller>
+        <adachi/networking/kadachi-wg>
         <adachi/services/copyparty>
         <adachi/services/ddns/desec>
         <adachi/services/jellyfin>
