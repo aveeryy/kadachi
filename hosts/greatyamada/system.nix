@@ -55,6 +55,8 @@ in
         kadachi-wg
       ];
 
+      koito.domains.kadachi-wg = null;
+
       pgadmin.allowedInternetAddresses = with constants.networks; [
         local
         kadachi-wg
