@@ -73,9 +73,9 @@ in
             };
             appearance = {
               theme = "obsidian";
-              interfaceFontFamily = config.stylix.fonts.sansSerif.name;
-              textFontFamily = config.stylix.fonts.sansSerif.name;
-              monospaceFontFamily = config.stylix.fonts.monospace.name;
+              interfaceFontFamily = if config ? stylix then config.stylix.fonts.sansSerif.name else null;
+              textFontFamily = if config ? stylix then config.stylix.fonts.sansSerif.name else null;
+              monospaceFontFamily = if config ? stylix then config.stylix.fonts.monospace.name else null;
             };
             corePlugins = [
               { name = "bookmarks"; }
