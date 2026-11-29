@@ -53,7 +53,7 @@ in
 
       monitoredServices = singleton ({
         name = "ntfy";
-        config = host.services.karakeep;
+        config = host.services.ntfy-sh;
       });
     };
 }
