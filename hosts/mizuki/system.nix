@@ -31,7 +31,7 @@
     };
 
     users.avery = {
-      services.syncthing.deviceId = "TCMJPPO-NAPKHXJ-4EPPVBZ-4BVC5UJ-ZWXERBO-DKEOLSM-624FO7M-ZCKXPQA";
+      services.syncthing.deviceId = "MIZUKIA-ZIWIH7L-XSKH3BB-7ILYOPO-MERTM5M-7WFLBHO-5AHXBNW-KMCFGAH";
     };
   };
 

@@ -38,7 +38,7 @@ let
 
   extraDevices = {
     avery.pixel9a = {
-      id = "FADOVR6-65UKNE3-CNTQ5UY-ZY6GXW7-G3SRCAD-UO2VLEO-D6O5EWE-XIEYUAC";
+      id = "REYDAU5-BCXHTOU-LERY64P-YN7AG57-7WLM24O-KCC7KCB-P35PZZF-GSGORQD";
       addresses = singleton "tcp://pixel9a.wg.rcia.dev:22000";
     };
   };

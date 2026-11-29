@@ -58,7 +58,9 @@ in
       ];
     };
 
-    users.avery = { };
+    users.avery = {
+      services.syncthing.deviceId = "HATSUNE-UH3D44Q-XOKNNVQ-XC3GE6N-T5Y7ZAG-F2O356I-P5AV44W-RU4SOQS";
+    };
   };
 
   hosts.hatsune =

@@ -21,7 +21,9 @@
       };
     };
 
-    users.avery = { };
+    users.avery = {
+      services.syncthing.deviceId = "MALFEST-A6CAJV2-L442YCG-NWTXGDM-PZGKSUL-GLZ7QOG-BZ7INLQ-YMDE5AI";
+    };
   };
 
   hosts.malfestio = {
