@@ -39,7 +39,10 @@ let
   extraDevices = {
     avery.pixel9a = {
       id = "REYDAU5-BCXHTOU-LERY64P-YN7AG57-7WLM24O-KCC7KCB-P35PZZF-GSGORQD";
-      addresses = singleton "tcp://pixel9a.wg.rcia.dev:22000";
+      addresses = [
+        "tcp4://pixel9a.wg.rcia.dev"
+        "quic4://pixel9a.wg.rcia.dev"
+      ];
     };
   };
 
@@ -92,7 +95,10 @@ in
         inherit (otherHost) name;
         value = {
           id = otherHost.users.${user.userName}.services.syncthing.deviceId;
-          addresses = singleton "tcp://${otherHost.name}.wg.rcia.dev:22000";
+          addresses = [
+            "tcp4://${otherHost.name}.wg.rcia.dev"
+            "quic4://${otherHost.name}.wg.rcia.dev"
+          ];
         };
       });
 
@@ -111,7 +117,10 @@ in
       includes = singleton den.policies.syncthing-expose;
 
       nixos = {
-        networking.firewall.interfaces.kadachi-wg.allowedTCPPorts = singleton 22222;
+        networking.firewall.interfaces.kadachi-wg = {
+          allowedTCPPorts = singleton 22222;
+          allowedUDPPorts = singleton 22222;
+        };
 
         sops.secrets = {
           "syncthing/${user.userName}/cert" = {
