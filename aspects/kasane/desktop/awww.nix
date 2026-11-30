@@ -6,7 +6,7 @@ let
     ;
 
   inherit (lib)
-    mkOrder
+    ceil
     singleton
     ;
 in
@@ -41,7 +41,7 @@ in
               awww_jxl
               (self'.packages.wallpaperctl.override {
                 awww = awww_jxl;
-                refreshRate = getFastestRefreshRate host;
+                refreshRate = ceil (getFastestRefreshRate host);
               })
             ];
           };
