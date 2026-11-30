@@ -587,11 +587,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795723299,
-        "narHash": "sha256-Rl2jqRppXZHrpBJSwvc40i6f+BAsg/WkKCVQU/3Hx5k=",
+        "lastModified": 1796075318,
+        "narHash": "sha256-kfbWJ3s2Q9WCocJ/bVCCIRZZuCrDKe/N5TbK8q3+vEM=",
         "ref": "refs/heads/main",
-        "rev": "81043c0bce2a0cc23ee1a763de9bb237c9b2b5be",
-        "revCount": 76,
+        "rev": "3e9afa42e56159f5154c30816cb6091877c392a3",
+        "revCount": 77,
         "type": "git",
         "url": "https://git.rcia.dev/Avery/kadachi-nvim.git"
       },
