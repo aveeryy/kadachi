@@ -47,7 +47,7 @@
       <megurine/is/desktop>
       <megurine/has/amd-cpu>
       <megurine/has/amd-cpu/kvm>
-      <megurine/requires/secure-boot>
+      <megurine/requires/cachyos-eac-boot>
 
       <adachi/hardware/i2c>
       <adachi/networking/kadachi-wg>
