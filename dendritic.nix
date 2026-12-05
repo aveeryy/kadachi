@@ -38,6 +38,10 @@ in
     )
   '';
 
+  flake.kadachi.hosts.x86_64-linux = lib.mapAttrs (
+    _: host: self.nixosConfigurations.${host.name}.config.system.build.toplevel
+  ) den.hosts.x86_64-linux;
+
   _module.args.__findFile = den.lib.__findFile;
 
   flake.lib = kadachi-lib;
