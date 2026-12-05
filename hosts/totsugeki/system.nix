@@ -50,6 +50,7 @@
       <megurine/requires/secure-boot>
 
       <adachi/hardware/i2c>
+      <adachi/gaming/eac-linux>
       <adachi/networking/kadachi-wg>
       <adachi/services/backups>
       <adachi/services/podman>
