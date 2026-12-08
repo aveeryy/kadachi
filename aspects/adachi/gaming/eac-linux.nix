@@ -2,14 +2,15 @@
 let
   inherit (lib)
     mkForce
-    mkOverride
     singleton
     ;
 
 in
 {
 
-  adachi.gaming._.eac-linux = {
+  megurine.requires._.cachyos-eac-boot = {
+    description = "Easy Anti-Cheat support using CachyOS's signed bootloader and kernel";
+
     nixos =
       {
         config,
@@ -18,10 +19,8 @@ in
         ...
       }:
       {
-        boot = {
-          lanzaboote.enable = mkForce false;
-          loader.systemd-boot.enable = mkOverride 1 true;
-        };
+
+        boot.loader.systemd-boot.enable = mkForce true;
 
         systemd.package = mkForce inputs'.nix-cachyos-kernel.legacyPackages.systemd-with-signed-bootloader;
 
@@ -31,9 +30,7 @@ in
             epic-eac
           ];
 
-          boot.kernelPackages = mkForce inputs.nix-cachyos-kernel.legacyPackages.x86_64-linux.linuxPackages-cachyos-eac;
-
-          environment.systemPackages = singleton pkgs.epic-games-launcher;
+          boot.kernelPackages = mkForce inputs'.nix-cachyos-kernel.legacyPackages.x86_64-linux.linuxPackages-cachyos-eac;
 
           nixpkgs.overlays = singleton inputs.nix-cachyos-kernel.overlays.pinned;
 
