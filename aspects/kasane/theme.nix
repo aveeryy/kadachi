@@ -84,8 +84,8 @@ in
               package = self'.packages.radio-canada-big;
             };
             monospace = {
-              name = "Iosevka Nerd Font";
-              package = pkgs.nerd-fonts.iosevka;
+              name = "IosevkaTermSlab Nerd Font";
+              package = pkgs.nerd-fonts.iosevka-term-slab;
             };
             sizes = {
               applications = 10;
