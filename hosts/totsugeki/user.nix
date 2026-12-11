@@ -18,7 +18,6 @@ in
       <kasane/desktop/noctalia>
       <kasane/desktop/hyprlock>
       <kasane/desktop/umbriel>
-      <kasane/desktop/screenshot>
       <kasane/gaming/bottles>
       <kasane/gaming/discord>
       <kasane/gaming/heroic>

@@ -104,6 +104,13 @@ in
                   transparency_mode = "glass";
                 };
 
+                screenshot = {
+                  append_mode_suffix = false;
+                  directory = "${config.xdg.userDirs.pictures}/Capturas";
+                  filename_pattern = "Captura_%Y%m%d_%H%M%S";
+                  format = "jxl";
+                };
+
                 session = {
                   grid = true;
                   grid_columns = 2;
@@ -191,6 +198,22 @@ in
           };
           "XF86MonBrightnessDown" = "spawn noctalia msg brightness-down";
           "XF86MonBrightnessUp" = "spawn noctalia msg brightness-up";
+          "Print" = {
+            action = "spawn noctalia msg screenshot-fullscreen";
+            repeat = false;
+          };
+          "Shift+Print" = {
+            action = "spawn noctalia msg screenshot-region";
+            repeat = false;
+          };
+          "Mod+S" = {
+            action = "spawn noctalia msg screenshot-fullscreen";
+            repeat = false;
+          };
+          "Mod+Shift+S" = {
+            action = "spawn noctalia msg screenshot-region";
+            repeat = false;
+          };
         };
 
         layer_rule = singleton {

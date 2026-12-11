@@ -10,7 +10,6 @@
       <kasane/desktop/awww>
       <kasane/desktop/hyprlock>
       <kasane/desktop/noctalia>
-      <kasane/desktop/screenshot>
       <kasane/services/syncthing>
       <kasane/desktop/umbriel>
       <kasane/programs/compressed-file-tools>
