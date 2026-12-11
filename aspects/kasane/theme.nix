@@ -185,7 +185,14 @@ in
             radius = blur.size;
           };
 
+          border_width = 0;
+
           shadow.enabled = false;
+        };
+
+        animation.dim_unfocused = {
+          enabled = true;
+          dim = inactiveWindowDim;
         };
 
         input.cursor = {
