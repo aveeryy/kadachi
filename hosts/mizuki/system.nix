@@ -82,6 +82,8 @@
         powerManagement.cpuFreqGovernor = "performance";
 
         time.timeZone = "Europe/Madrid";
+
+        virtualisation.podman.dockerSocket.enable = true;
       };
   };
 }
