@@ -8,6 +8,7 @@
     );
 
   inputs = {
+    albedo.url = "git+https://tangled.org/okami.mom/albedo";
     catppuccin = {
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
