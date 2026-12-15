@@ -2,7 +2,7 @@
   hosts.mizuki = {
     nixos = { config, ... }: {
       services.openvpn.servers.bisite = {
-        autoStart = false;
+        autoStart = true;
         config = "config ${config.sops.secrets."bisite.ovpn".path}";
       };
 
