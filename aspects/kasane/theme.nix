@@ -80,8 +80,8 @@ in
           fonts = {
             serif = config.stylix.fonts.sansSerif;
             sansSerif = {
-              name = "Radio Canada Big";
-              package = self'.packages.radio-canada-big;
+              name = "Radio Canada Condensed";
+              package = self'.packages.radio-canada;
             };
             monospace = {
               name = "IosevkaTermSlab Nerd Font";

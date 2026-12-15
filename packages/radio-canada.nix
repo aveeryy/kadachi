@@ -13,20 +13,20 @@
         ;
     in
     {
-      packages.radio-canada-big = stdenvNoCC.mkDerivation {
-        pname = "radio-canada-big";
+      packages.radio-canada = stdenvNoCC.mkDerivation {
+        pname = "radio-canada";
         version = "unstable";
 
         src = fetchFromGitHub {
-          owner = "googlefonts";
-          repo = "radio-canada-display";
-          rev = "063477f7c63e9c58520ad2bfdc5a982eebf4b473";
-          hash = "sha256-KnSxOZPRx81X0XHrVgSE5QPjXwVs2qRzgKiiZwFREy4=";
+          owner = "cbcrc";
+          repo = "radiocanadafonts";
+          rev = "61a4efa847d6361be8e9cd3c656b3256b29d4ff4";
+          hash = "sha256-/lqfBKmNQ8c6/BuTfK16gRgb4Fx/Jn/Y4IV4uZwP3ok=";
         };
 
         nativeBuildInputs = singleton installFonts;
         postPatch = ''
-          rm -rf documentation/ sources/
+          rm -rf archive/ documentation/ scripts/ sources/ Makefile
         '';
 
         dontInstallWebfonts = true;
