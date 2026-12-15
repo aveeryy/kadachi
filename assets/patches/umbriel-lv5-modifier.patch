@@ -2,7 +2,7 @@ diff --git a/src/config/keybind_parse.cpp b/src/config/keybind_parse.cpp
 index 7fb9617..34eb0d0 100644
 --- a/src/config/keybind_parse.cpp
 +++ b/src/config/keybind_parse.cpp
-@@ -60,6 +60,10 @@ namespace umbriel {
+@@ -60,6 +60,8 @@ namespace umbriel {
          output.modifiers |= WLR_MODIFIER_ALT;
        } else if (modifier == "super" || modifier == "logo" || modifier == "win") {
          output.modifiers |= WLR_MODIFIER_LOGO;
