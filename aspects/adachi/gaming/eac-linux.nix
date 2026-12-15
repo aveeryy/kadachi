@@ -30,7 +30,7 @@ in
             epic-eac
           ];
 
-          boot.kernelPackages = mkForce inputs'.nix-cachyos-kernel.legacyPackages.x86_64-linux.linuxPackages-cachyos-eac;
+          boot.kernelPackages = mkForce inputs'.nix-cachyos-kernel.legacyPackages.linuxPackages-cachyos-eac;
 
           nixpkgs.overlays = singleton inputs.nix-cachyos-kernel.overlays.pinned;
 
