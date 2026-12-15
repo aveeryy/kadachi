@@ -1,15 +1,24 @@
 {
   inputs,
+  kadachi-lib,
   lib,
   den,
   ...
 }:
 let
+  inherit (kadachi-lib) getAsset;
+
   inherit (lib)
     mapAttrs'
     nameValuePair
     singleton
     ;
+
+  patchedUmbriel =
+    pkgs:
+    inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs {
+      patches = singleton (getAsset "patches/umbriel-lv5-modifier.patch");
+    };
 
   displaysToOutputs =
     displays:
@@ -47,17 +56,21 @@ in
   };
 
   kasane.desktop._.umbriel = { host, ... }: {
-    nixos = {
+    nixos = { pkgs, ... }: {
       imports = singleton inputs.umbriel.nixosModules.default;
 
-      programs.umbriel.enable = true;
+      programs.umbriel = {
+        enable = true;
+        package = patchedUmbriel pkgs;
+      };
     };
 
-    homeManager = {
+    homeManager = { pkgs, ... }: {
       imports = singleton inputs.umbriel.homeModules.default;
 
       programs.umbriel = {
         enable = true;
+        package = patchedUmbriel pkgs;
         settings = {
           input = {
             focus.follows_mouse = "always";

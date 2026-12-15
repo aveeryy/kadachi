@@ -1,0 +1,106 @@
+diff --git a/src/config/keybind_parse.cpp b/src/config/keybind_parse.cpp
+index 7fb9617..34eb0d0 100644
+--- a/src/config/keybind_parse.cpp
++++ b/src/config/keybind_parse.cpp
+@@ -60,6 +60,10 @@ namespace umbriel {
+         output.modifiers |= WLR_MODIFIER_ALT;
+       } else if (modifier == "super" || modifier == "logo" || modifier == "win") {
+         output.modifiers |= WLR_MODIFIER_LOGO;
++      } else if (modifier == "lv5" || modifier == "level5") {
++        output.modifiers |= WLR_MODIFIER_MOD3;
+       } else {
+         return false;
+       }
+diff --git a/src/input/keyboard.cpp b/src/input/keyboard.cpp
+index e7d6bf0..ba3daf2 100644
+--- a/src/input/keyboard.cpp
++++ b/src/input/keyboard.cpp
+@@ -338,7 +338,8 @@ namespace umbriel {
+     xkb_keymap* keymap = xkb_state_get_keymap(m_keyboard->xkb_state);
+     const xkb_layout_index_t layout = xkb_state_key_get_layout(m_keyboard->xkb_state, keycode);
+     const uint32_t rawSym = rawShortcutKeysym(keymap, keycode, layout);
+-    const bool modifierOnly = nsyms > 0 && syms[0] >= XKB_KEY_Shift_L && syms[0] <= XKB_KEY_Hyper_R;
++    const bool modifierOnly = nsyms > 0
++        && ((syms[0] >= XKB_KEY_Shift_L && syms[0] <= XKB_KEY_Hyper_R) || syms[0] == XKB_KEY_ISO_Level5_Shift);
+ 
+     bool handled = false;
+     // An XF86 key can arrive from a dedicated hotkey device while its modifiers are held on the main keyboard. Match
+diff --git a/src/scene/cheatsheet_rows.cpp b/src/scene/cheatsheet_rows.cpp
+index 765e7ee..44aeb97 100644
+--- a/src/scene/cheatsheet_rows.cpp
++++ b/src/scene/cheatsheet_rows.cpp
+@@ -98,6 +98,9 @@ namespace {
+     if ((bind.modifiers & WLR_MODIFIER_SHIFT) != 0) {
+       appendMod("Shift");
+     }
++    if ((bind.modifiers & WLR_MODIFIER_MOD3) != 0) {
++      appendMod("Lv5");
++    }
+     if (bind.modifierOnly) {
+       return result;
+     }
+@@ -862,6 +865,12 @@ namespace umbriel {
+           }
+           modPrefix += "Shift";
+         }
++        if ((rk.modifiers & WLR_MODIFIER_MOD3) != 0) {
++          if (!modPrefix.empty()) {
++            modPrefix += '+';
++          }
++          modPrefix += "Lv5";
++        }
+         if (!modPrefix.empty()) {
+           modPrefix += '+';
+         }
+diff --git a/src/server/server_keybinds.cpp b/src/server/server_keybinds.cpp
+index f140767..974ba55 100644
+--- a/src/server/server_keybinds.cpp
++++ b/src/server/server_keybinds.cpp
+@@ -39,6 +39,8 @@ namespace umbriel {
+       case XKB_KEY_Super_L:
+       case XKB_KEY_Super_R:
+         return WLR_MODIFIER_LOGO;
++      case XKB_KEY_ISO_Level5_Shift:
++        return WLR_MODIFIER_MOD3;
+       default:
+         return 0;
+       }
+diff --git a/tests/unit/cheatsheet_rows.cpp b/tests/unit/cheatsheet_rows.cpp
+index daaca1d..45338e1 100644
+--- a/tests/unit/cheatsheet_rows.cpp
++++ b/tests/unit/cheatsheet_rows.cpp
+@@ -97,6 +97,13 @@ UMBRIEL_TEST(modifierOnlyBindHasNoTrailingKeysym) {
+   CHECK_EQ(rows[0].chord, std::string{"Mod"});
+ }
+ 
++UMBRIEL_TEST(levelFiveModifierIsLabelledInTheChord) {
++  const auto rows =
++      buildCheatsheetRows(std::vector<Keybind>{bind(KeybindAction::WindowClose, XKB_KEY_q, WLR_MODIFIER_MOD3)});
++  CHECK_EQ(rows.size(), size_t{1});
++  CHECK_EQ(rows[0].chord, std::string{"Mod+Lv5+Q"});
++}
++
+ UMBRIEL_TEST(releaseChordsAreLabelledAndDoNotMergeWithPressChords) {
+   const Keybind press = bind(KeybindAction::WindowClose, XKB_KEY_q);
+   Keybind release = press;
+diff --git a/tests/unit/keybind_parse.cpp b/tests/unit/keybind_parse.cpp
+index 4a246e7..8593c67 100644
+--- a/tests/unit/keybind_parse.cpp
++++ b/tests/unit/keybind_parse.cpp
+@@ -45,6 +45,8 @@ UMBRIEL_TEST(parsesEveryModifierToken) {
+   CHECK_EQ(chord("Super+a").modifiers, uint32_t{WLR_MODIFIER_LOGO});
+   CHECK_EQ(chord("Logo+a").modifiers, uint32_t{WLR_MODIFIER_LOGO});
+   CHECK_EQ(chord("Win+a").modifiers, uint32_t{WLR_MODIFIER_LOGO});
++  CHECK_EQ(chord("Lv5+a").modifiers, uint32_t{WLR_MODIFIER_MOD3});
++  CHECK_EQ(chord("Level5+a").modifiers, uint32_t{WLR_MODIFIER_MOD3});
+ }
+ 
+ UMBRIEL_TEST(modifierTokensAreCaseInsensitive) {
+@@ -75,6 +77,7 @@ UMBRIEL_TEST(parsesModifierOnlyBinds) {
+   CHECK_EQ(chord("Super").modifiers, uint32_t{WLR_MODIFIER_LOGO});
+   CHECK_EQ(chord("Logo").modifiers, uint32_t{WLR_MODIFIER_LOGO});
+   CHECK_EQ(chord("Win").modifiers, uint32_t{WLR_MODIFIER_LOGO});
++  CHECK_EQ(chord("Lv5").modifiers, uint32_t{WLR_MODIFIER_MOD3});
+ }
+ 
+ UMBRIEL_TEST(rejectsModifierOnlyCombinations) {
