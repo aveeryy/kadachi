@@ -143,6 +143,7 @@ in
               # TODO: maybe use Wireguard?
               locations."/".proxyPass = "https://10.0.0.2$request_uri";
               forceSSL = true;
+              proxyWebsockets = true;
               useACMEHost = "rcia.dev";
               serverAliases = [ "*.hatsune.rcia.dev" ];
               extraConfig = ''
