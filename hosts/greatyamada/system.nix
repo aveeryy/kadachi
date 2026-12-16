@@ -147,7 +147,10 @@ in
               useACMEHost = "rcia.dev";
               serverAliases = [ "*.hatsune.rcia.dev" ];
               extraConfig = ''
-                client_max_body_size 1G;
+                client_max_body_size 50000M;
+                proxy_read_timeout 600s;
+                proxy_send_timeout 600s;
+                send_timeout 600s;
               '';
             };
           };
