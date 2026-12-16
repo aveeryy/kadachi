@@ -140,10 +140,12 @@ in
             "rcia.dev".locations."/".return = "307 https://git.rcia.dev/Avery";
 
             "hatsune.rcia.dev" = {
-              # TODO: maybe use Wireguard?
-              locations."/".proxyPass = "https://10.0.0.2$request_uri";
+              locations."/" = {
+                # TODO: maybe use Wireguard?
+                proxyPass = "https://10.0.0.2$request_uri";
+                proxyWebsockets = true;
+              };
               forceSSL = true;
-              proxyWebsockets = true;
               useACMEHost = "rcia.dev";
               serverAliases = [ "*.hatsune.rcia.dev" ];
               extraConfig = ''
