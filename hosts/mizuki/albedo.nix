@@ -31,6 +31,7 @@ in
           enable = true;
           port = 4317;
           allowedNetworks = singleton networks.kadachi-wg;
+          noAuth = true;
         };
       };
     };
