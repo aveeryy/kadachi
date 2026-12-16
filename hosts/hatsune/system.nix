@@ -28,6 +28,7 @@ in
           dhcp = "ipv4";
         };
       };
+
       kadachi-wg = {
         addresses = singleton "10.10.0.2/16";
         publicKey = "Miku39aWwmP/6adsxkEggSdG+ZJFjkamk0gCdZVES30=";
@@ -78,6 +79,7 @@ in
         <adachi/networking/kadachi-wg>
         <adachi/services/copyparty>
         <adachi/services/ddns/desec>
+        <adachi/services/immich>
         <adachi/services/jellyfin>
         <adachi/services/navidrome>
         <adachi/services/nginx>
@@ -133,6 +135,8 @@ in
                 };
               };
             };
+
+            immich.mediaLocation = "/mnt/disk0/pictures";
 
             navidrome.settings.MusicFolder = "/mnt/disk0/music";
 
