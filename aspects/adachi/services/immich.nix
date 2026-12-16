@@ -58,7 +58,7 @@ in
 
           nginx = mkNginxConfiguration host host.services.immich {
             locations."/" = {
-              proxyPass = "http://127.0.0.1:${toString cfg.port}";
+              proxyPass = "http://localhost:${toString cfg.port}";
               proxyWebsockets = true;
               extraConfig = ''
                 client_max_body_size 50000M;
