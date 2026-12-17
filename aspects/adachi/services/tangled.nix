@@ -6,8 +6,12 @@
 }:
 let
   inherit (lib)
+    any
+    filter
+    hasPrefix
     mkDefault
     singleton
+    unique
     ;
 
   inherit (kadachi-lib)
@@ -44,53 +48,75 @@ in
     provides = {
 
       knot = { host }: {
-        nixos = { config, ... }: {
-          imports = singleton inputs.tangled.nixosModules.knot-rs;
+        nixos =
+          { config, ... }:
+          let
+            cfg = config.services.tangled.knot-rs;
 
-          services = {
-            tangled.knot-rs = {
-              enable = true;
-              environmentFile = config.sops.templates."tangled_knot.env".path;
-              openFirewall = false;
-              settings = {
-                server = {
-                  hostname = host.services.tangled-knot.domains.internet;
-                  admins = mkDefault (singleton atproto.did);
-                  ssh_listen_addr = "0.0.0.0:1337";
+            backupPaths = unique [
+              cfg.stateDir
+              cfg.settings.repo.scan_path
+              cfg.settings.lfs.store_path
+              cfg.settings.secrets.sealed_key_file
+              cfg.settings.server.ssh_host_key_file
+            ];
+            isNestedInOtherPath = path: any (otherPath: hasPrefix "${otherPath}/" path) backupPaths;
+          in
+          {
+            imports = [
+              inputs.tangled.nixosModules.knot-rs
+
+              (kadachi-lib.createBackupConfiguration "tangled-knot" host {
+                source_directories = filter (path: !isNestedInOtherPath path) backupPaths;
+                keep_daily = 7;
+                keep_weekly = 4;
+              })
+            ];
+
+            services = {
+              tangled.knot-rs = {
+                enable = true;
+                environmentFile = config.sops.templates."tangled_knot.env".path;
+                openFirewall = false;
+                settings = {
+                  server = {
+                    hostname = host.services.tangled-knot.domains.internet;
+                    admins = mkDefault (singleton atproto.did);
+                    ssh_listen_addr = "0.0.0.0:1337";
+                  };
+                  atproto = {
+                    inherit (atproto) plc_directory;
+                  };
+                  contact.email = host.services.email;
+                  git.object_format = "sha1";
+                  xrpc = {
+                    trustedProxyHeader = "x-forwarded-for";
+                    trustedProxies = [
+                      "127.0.0.1"
+                      "::1"
+                    ];
+                  };
                 };
-                atproto = {
-                  inherit (atproto) plc_directory;
-                };
-                contact.email = host.services.email;
-                git.object_format = "sha1";
-                xrpc = {
-                  trustedProxyHeader = "x-forwarded-for";
-                  trustedProxies = [
-                    "127.0.0.1"
-                    "::1"
-                  ];
+              };
+
+              nginx = mkNginxConfiguration host host.services.tangled-knot {
+                locations."/" = {
+                  proxyPass = "http://${config.services.tangled.knot-rs.settings.server.listen_addr}";
+                  proxyWebsockets = true;
                 };
               };
             };
 
-            nginx = mkNginxConfiguration host host.services.tangled-knot {
-              locations."/" = {
-                proxyPass = "http://${config.services.tangled.knot-rs.settings.server.listen_addr}";
-                proxyWebsockets = true;
+            sops = {
+              secrets."tangled/knot/master_key" = { };
+              templates."tangled_knot.env" = {
+                content = ''
+                  KNOT_MASTER_KEY=${config.sops.placeholder."tangled/knot/master_key"}
+                '';
+                owner = config.services.tangled.knot-rs.user;
               };
             };
           };
-
-          sops = {
-            secrets."tangled/knot/master_key" = { };
-            templates."tangled_knot.env" = {
-              content = ''
-                KNOT_MASTER_KEY=${config.sops.placeholder."tangled/knot/master_key"}
-              '';
-              owner = config.services.tangled.knot-rs.user;
-            };
-          };
-        };
 
         monitoredServices = singleton ({
           name = "Tangled Knot";
