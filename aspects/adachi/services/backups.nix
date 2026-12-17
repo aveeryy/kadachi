@@ -10,6 +10,8 @@ let
     ;
 
   inherit (lib)
+    getExe
+    mapAttrsToList
     singleton
     ;
 
@@ -58,7 +60,7 @@ in
     { host }:
     {
       nixos =
-        { config, ... }:
+        { config, pkgs, ... }:
         {
           nixpkgs.overlays = [
             (final: prev: {
@@ -85,7 +87,50 @@ in
               owner = "root";
             };
           };
-          systemd.timers.borgmatic.timerConfig.RandomizedDelaySec = "0";
+          systemd = {
+            timers.borgmatic.timerConfig.RandomizedDelaySec = "0";
+
+            services = {
+              borgmatic = {
+                wants = [ "borgmatic-repo-create.service" ];
+                after = [ "borgmatic-repo-create.service" ];
+              };
+
+              borgmatic-repo-create = {
+                description = "Create missing borgmatic repositories";
+                wants = [ "network-online.target" ];
+                after = [ "network-online.target" ];
+                restartTriggers = mapAttrsToList (
+                  name: _: config.environment.etc."borgmatic.d/${name}.yaml".source
+                ) config.services.borgmatic.configurations;
+                serviceConfig = {
+                  Type = "oneshot";
+                  RemainAfterExit = true;
+                  ExecStart = "${getExe pkgs.borgmatic} repo-create --encryption repokey-blake2 --verbosity 1";
+
+                  CapabilityBoundingSet = "CAP_DAC_READ_SEARCH CAP_FOWNER CAP_NET_RAW";
+                  LockPersonality = true;
+                  NoNewPrivileges = true;
+                  PrivateDevices = true;
+                  PrivateTmp = true;
+                  ProtectClock = true;
+                  ProtectControlGroups = true;
+                  ProtectHostname = true;
+                  ProtectKernelLogs = true;
+                  ProtectKernelModules = true;
+                  ProtectKernelTunables = true;
+                  ProtectSystem = "full";
+                  RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6 AF_NETLINK";
+                  RestrictNamespaces = true;
+                  RestrictRealtime = true;
+                  RestrictSUIDSGID = true;
+                  SystemCallArchitectures = "native";
+                  SystemCallErrorNumber = "EPERM";
+                  SystemCallFilter = "@system-service";
+                };
+              };
+            };
+          };
         };
     };
 }
