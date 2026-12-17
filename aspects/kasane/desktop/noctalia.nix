@@ -107,7 +107,11 @@ in
 
                 launcher = {
                   categories = false;
+                  compact = true;
+                  default_view = "all";
+                  layout = "simple";
                   show_app_origin_indicator = false;
+                  show_navigation_labels = false;
                 };
 
                 panel = {
