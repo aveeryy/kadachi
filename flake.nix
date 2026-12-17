@@ -51,6 +51,10 @@
     };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-master.url = "github:nixos/nixpkgs/master";
+    noctalia-plugins = {
+      url = "github:noctalia-dev/official-plugins";
+      flake = false;
+    };
     rycee-nur = {
       url = "gitlab:rycee/nur-expressions";
       inputs.nixpkgs.follows = "nixpkgs";

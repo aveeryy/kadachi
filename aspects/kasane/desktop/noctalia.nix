@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ inputs, lib, ... }:
 let
   inherit (lib)
     filterAttrs
@@ -7,6 +7,11 @@ let
     ;
 in
 {
+  flake-file.inputs.noctalia-plugins = {
+    url = "github:noctalia-dev/official-plugins";
+    flake = false;
+  };
+
   kasane.desktop.noctalia =
     { host, user }:
     let
@@ -67,6 +72,16 @@ in
               };
 
               notification.layer = "overlay";
+
+              plugins = {
+                enabled = singleton "noctalia/kaomoji";
+                source = singleton {
+                  name = "official";
+                  kind = "path";
+                  location = "${inputs.noctalia-plugins}";
+                  enabled = true;
+                };
+              };
 
               osd = {
                 enabled = true;
@@ -190,6 +205,14 @@ in
         keybinds = {
           "Mod+Space" = {
             action = "spawn noctalia msg panel-toggle launcher";
+            repeat = false;
+          };
+          "Mod+Period" = {
+            action = "spawn noctalia msg panel-toggle launcher /emo";
+            repeat = false;
+          };
+          "Mod+Comma" = {
+            action = "spawn noctalia msg panel-toggle launcher /kao";
             repeat = false;
           };
           "Ctrl+Alt+Delete" = {
