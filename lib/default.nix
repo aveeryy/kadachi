@@ -2,11 +2,14 @@
 let
   inherit (lib)
     all
+    any
     attrNames
     attrValues
     concatLists
+    filter
     filterAttrs
     groupBy
+    hasPrefix
     head
     isAttrs
     isList
@@ -53,16 +56,24 @@ let
     in
     inner [ ] attrList;
 
+  # Whether `path` is inside one of the other `paths`
+  isNestedInOtherPath = paths: path: any (otherPath: hasPrefix "${otherPath}/" path) paths;
+
+  # Removes the paths that are inside another path of the list
+  filterNestedPaths = paths: filter (path: !isNestedInOtherPath paths path) paths;
+
   findDuplicates = list: attrNames (filterAttrs (_: v: length v > 1) (groupBy (x: x) list));
 in
 {
   inherit
     copyPathToStore
+    filterNestedPaths
     findDuplicates
     getAsset
     getAllHosts
     getFastestRefreshRate
     getHostConfig
+    isNestedInOtherPath
     recursiveMerge
     ;
 

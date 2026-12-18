@@ -3,9 +3,11 @@ let
   inherit (lib)
     mkDefault
     singleton
+    unique
     ;
 
   inherit (kadachi-lib)
+    filterNestedPaths
     recursiveMerge
     ;
 
@@ -30,10 +32,21 @@ in
   adachi.services._.tranquil-pds = { host }: {
     includes = singleton (host.services.acme.aspect host.services.tranquil-pds.domains.internet);
 
-    nixos = { config, ... }: {
+    nixos = { config, ... }:
+    let
+      cfg = config.services.tranquil-pds;
+
+      backupPaths = unique [
+        cfg.dataDir
+        cfg.settings.storage.path
+        cfg.settings.tranquil_store.data_dir
+      ];
+    in
+    {
       imports = [
         (createBackupConfiguration "tranquil-pds" host {
           postgresql_databases = createPostgresqlBackupConfiguration "tranquil-pds";
+          source_directories = filterNestedPaths backupPaths;
           keep_daily = 7;
           keep_weekly = 4;
         })

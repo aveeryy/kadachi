@@ -6,15 +6,13 @@
 }:
 let
   inherit (lib)
-    any
-    filter
-    hasPrefix
     mkDefault
     singleton
     unique
     ;
 
   inherit (kadachi-lib)
+    filterNestedPaths
     recursiveMerge
     ;
 
@@ -62,14 +60,13 @@ in
               cfg.settings.secrets.sealed_key_file
               cfg.settings.server.ssh_host_key_file
             ];
-            isNestedInOtherPath = path: any (otherPath: hasPrefix "${otherPath}/" path) backupPaths;
           in
           {
             imports = [
               inputs.tangled.nixosModules.knot-rs
 
               (createBackupConfiguration "tangled-knot" host {
-                source_directories = filter (path: !isNestedInOtherPath path) backupPaths;
+                source_directories = filterNestedPaths backupPaths;
                 keep_daily = 7;
                 keep_weekly = 4;
               })
