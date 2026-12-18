@@ -52,6 +52,30 @@ in
           "awww-daemon"
           "wallpaperctl ensure"
         ];
+        keybinds = {
+          "lv5+W" = {
+            action = "submap wallpaper";
+            repeat = false;
+          };
+          "submap[wallpaper],H" = {
+            action = "spawn wallpaperctl previous";
+            repeat = false;
+          };
+          "submap[wallpaper],L" = {
+            action = "spawn wallpaperctl next";
+            repeat = false;
+          };
+          "submap[wallpaper],Escape" = {
+            action = "submap reset";
+            allow_when_locked = true;
+            repeat = false;
+          };
+          "submap[wallpaper],lv5+W" = {
+            action = "submap reset";
+            allow_when_locked = true;
+            repeat = false;
+          };
+        };
       };
     };
 }

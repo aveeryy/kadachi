@@ -81,6 +81,36 @@
         allow_when_locked = true;
         repeat = false;
       };
+      "lv5+M" = {
+        action = "submap music";
+        allow_when_locked = true;
+        repeat = false;
+      };
+      "submap[music],P" = {
+        action = "spawn playerctl play-pause";
+        allow_when_locked = true;
+        repeat = false;
+      };
+      "submap[music],H" = {
+        action = "spawn playerctl previous";
+        allow_when_locked = true;
+        repeat = false;
+      };
+      "submap[music],L" = {
+        action = "spawn playerctl next";
+        allow_when_locked = true;
+        repeat = false;
+      };
+      "submap[music],Escape" = {
+        action = "submap reset";
+        allow_when_locked = true;
+        repeat = false;
+      };
+      "submap[music],lv5+M" = {
+        action = "submap reset";
+        allow_when_locked = true;
+        repeat = false;
+      };
     };
   };
 }
