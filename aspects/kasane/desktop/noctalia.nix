@@ -103,6 +103,7 @@ in
                 polkit_agent = true;
                 popup_borders = false;
                 popup_shadows = false;
+                setup_wizard_enabled = false;
                 settings_window_translucent = true;
 
                 launcher = {
