@@ -61,10 +61,26 @@
       };
 
     umbriel.settings.keybinds = {
-      "XF86AudioPlay" = "spawn playerctl play-pause";
-      "XF86AudioPause" = "spawn playerctl play-pause";
-      "XF86AudioPrev" = "spawn playerctl previous";
-      "XF86AudioNext" = "spawn playerctl next";
+      "XF86AudioPlay" = {
+        action = "spawn playerctl play-pause";
+        allow_when_locked = true;
+        repeat = false;
+      };
+      "XF86AudioPause" = {
+        action = "spawn playerctl play-pause";
+        allow_when_locked = true;
+        repeat = false;
+      };
+      "XF86AudioPrev" = {
+        action = "spawn playerctl previous";
+        allow_when_locked = true;
+        repeat = false;
+      };
+      "XF86AudioNext" = {
+        action = "spawn playerctl next";
+        allow_when_locked = true;
+        repeat = false;
+      };
     };
   };
 }
