@@ -17,7 +17,10 @@ let
     str
     ;
 
-  inherit (kadachi-lib.backups) createBackupConfiguration;
+  inherit (kadachi-lib.backups)
+    createBackupConfiguration
+    createPostgresqlBackupConfiguration
+    ;
 
   inherit (kadachi-lib.http)
     mkHttpServiceOptions
@@ -63,6 +66,7 @@ in
 
             (createBackupConfiguration "forgejo" host {
               source_directories = [ cfg.stateDir ];
+              postgresql_databases = createPostgresqlBackupConfiguration "forgejo";
               keep_daily = 7;
               keep_weekly = 4;
             })

@@ -9,6 +9,11 @@ let
     str
     ;
 
+  inherit (kadachi-lib.backups)
+    createBackupConfiguration
+    createPostgresqlBackupConfiguration
+    ;
+
   inherit (kadachi-lib.http)
     mkHttpServiceOptions
     mkNginxConfiguration
@@ -42,6 +47,16 @@ in
           };
         in
         {
+          imports = [
+            (createBackupConfiguration "vaultwarden" host {
+              source_directories = singleton "/var/lib/vaultwarden";
+              postgresql_databases = createPostgresqlBackupConfiguration "vaultwarden";
+              keep_hourly = 24;
+              keep_daily = 7;
+              keep_weekly = 4;
+            })
+          ];
+
           services = {
             vaultwarden = {
               enable = true;

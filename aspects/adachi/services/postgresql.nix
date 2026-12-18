@@ -1,7 +1,4 @@
-{ kadachi-lib, ... }:
-let
-  inherit (kadachi-lib.backups) createBackupConfiguration;
-in
+{ ... }:
 {
   adachi.services._.postgresql =
     { host }:
@@ -9,29 +6,6 @@ in
       nixos =
         { pkgs, config, ... }:
         {
-          imports = [
-            (createBackupConfiguration "postgresql" host {
-              postgresql_databases = [
-                {
-                  name = "all";
-                  format = "directory";
-                  compression = "none";
-                  no_owner = false;
-                  # Small hack to run the pg_* commands as root while using the
-                  # postgres user for the database connection
-                  username = "root";
-                  options = "--username postgres";
-                  list_options = "--username postgres";
-                  restore_options = "--username postgres";
-                  password = "{credential file ${config.sops.secrets."postgresql/admin_password".path}}";
-                }
-              ];
-              keep_hourly = 24;
-              keep_daily = 7;
-              keep_weekly = 4;
-            })
-          ];
-
           services.postgresql = {
             enable = true;
             package = pkgs.postgresql_16;

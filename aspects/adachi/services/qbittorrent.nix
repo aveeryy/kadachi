@@ -10,6 +10,11 @@ let
     str
     ;
 
+  inherit (kadachi-lib.backups)
+    createBackupConfiguration
+    createPostgresqlBackupConfiguration
+    ;
+
   inherit (kadachi-lib.http)
     mkHttpServiceOptions
     mkNginxConfiguration
@@ -33,6 +38,14 @@ in
       postgresConfiguration.nixos =
         { config, ... }:
         {
+          imports = [
+            (createBackupConfiguration "qui" host {
+              postgresql_databases = createPostgresqlBackupConfiguration "qui";
+              keep_daily = 7;
+              keep_weekly = 4;
+            })
+          ];
+
           services = {
             postgresql = {
               ensureDatabases = [ "qui" ];

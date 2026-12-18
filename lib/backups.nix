@@ -58,10 +58,28 @@ let
         ];
       };
     } borgmaticConfiguration;
+
+  createPostgresqlBackupConfiguration = databaseName: [
+    {
+      name = databaseName;
+      format = "directory";
+      compression = "none";
+      no_owner = false;
+      # Small hack to run the pg_* commands as root while using the
+      # postgres user for the database connection
+      username = "root";
+      options = "--username postgres";
+      list_options = "--username postgres";
+      restore_options = "--username postgres";
+      password = "{credential file /run/secrets/postgresql/admin_password}";
+    }
+  ];
+
 in
 {
   inherit
     createBackupConfiguration
     createBackupConfiguration'
+    createPostgresqlBackupConfiguration
     ;
 }

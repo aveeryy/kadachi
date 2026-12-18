@@ -4,6 +4,11 @@ let
     singleton
     ;
 
+  inherit (kadachi-lib.backups)
+    createBackupConfiguration
+    createPostgresqlBackupConfiguration
+    ;
+
   inherit (kadachi-lib.http)
     mkHttpServiceOptions
     mkNginxConfiguration
@@ -17,6 +22,14 @@ in
 
   adachi.services._.miniflux = { host }: {
     nixos = { config, ... }: {
+      imports = [
+        (createBackupConfiguration "miniflux" host {
+          postgresql_databases = createPostgresqlBackupConfiguration "miniflux";
+          keep_daily = 7;
+          keep_weekly = 4;
+        })
+      ];
+
       services = {
         miniflux = {
           enable = true;

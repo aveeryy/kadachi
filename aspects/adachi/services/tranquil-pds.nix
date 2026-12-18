@@ -9,6 +9,11 @@ let
     recursiveMerge
     ;
 
+  inherit (kadachi-lib.backups)
+    createBackupConfiguration
+    createPostgresqlBackupConfiguration
+    ;
+
   inherit (kadachi-lib.http)
     mkHttpServiceOptions
     mkNginxConfiguration
@@ -26,6 +31,14 @@ in
     includes = singleton (host.services.acme.aspect host.services.tranquil-pds.domains.internet);
 
     nixos = { config, ... }: {
+      imports = [
+        (createBackupConfiguration "tranquil-pds" host {
+          postgresql_databases = createPostgresqlBackupConfiguration "tranquil-pds";
+          keep_daily = 7;
+          keep_weekly = 4;
+        })
+      ];
+
       services = {
         tranquil-pds = {
           enable = true;
