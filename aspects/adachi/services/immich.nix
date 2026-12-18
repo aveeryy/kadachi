@@ -6,6 +6,8 @@ let
     singleton
     ;
 
+  inherit (kadachi-lib.backups) createBackupConfiguration;
+
   inherit (kadachi-lib.http)
     mkHttpServiceOptions
     mkNginxConfiguration
@@ -27,7 +29,7 @@ in
       in
       {
         imports = [
-          (kadachi-lib.createBackupConfiguration "immich" host {
+          (createBackupConfiguration "immich" host {
             source_directories = singleton cfg.mediaLocation;
             exclude_patterns = [
               "${cfg.mediaLocation}/thumbs"

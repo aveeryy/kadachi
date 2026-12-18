@@ -4,6 +4,8 @@ let
     singleton
     ;
 
+  inherit (kadachi-lib.backups) createBackupConfiguration;
+
   inherit (kadachi-lib.http)
     mkHttpServiceOptions
     mkNginxConfiguration
@@ -24,7 +26,7 @@ in
         { config, lib, ... }:
         {
           imports = [
-            (kadachi-lib.createBackupConfiguration "radicale" host {
+            (createBackupConfiguration "radicale" host {
               source_directories = [ config.services.radicale.settings.storage.filesystem_folder ];
               keep_daily = 14;
               keep_monthly = 3;

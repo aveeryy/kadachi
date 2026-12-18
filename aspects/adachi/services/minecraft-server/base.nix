@@ -17,7 +17,7 @@
         { config, pkgs, ... }:
         let
           inherit (lib) getExe mapAttrs' nameValuePair;
-          inherit (kadachi-lib) createBackupConfiguration';
+          inherit (kadachi-lib.backups) createBackupConfiguration';
           inherit (kadachi-lib.minecraft) getBackupPaths;
 
           backupHour = 04;

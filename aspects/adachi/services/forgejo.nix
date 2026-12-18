@@ -17,6 +17,8 @@ let
     str
     ;
 
+  inherit (kadachi-lib.backups) createBackupConfiguration;
+
   inherit (kadachi-lib.http)
     mkHttpServiceOptions
     mkNginxConfiguration
@@ -59,7 +61,7 @@ in
           imports = [
             inputs.catppuccin.nixosModules.catppuccin
 
-            (kadachi-lib.createBackupConfiguration "forgejo" host {
+            (createBackupConfiguration "forgejo" host {
               source_directories = [ cfg.stateDir ];
               keep_daily = 7;
               keep_weekly = 4;

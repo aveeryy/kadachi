@@ -18,6 +18,8 @@ let
     recursiveMerge
     ;
 
+  inherit (kadachi-lib.backups) createBackupConfiguration;
+
   inherit (kadachi-lib.http)
     mkHttpServiceOptions
     mkNginxConfiguration
@@ -66,7 +68,7 @@ in
             imports = [
               inputs.tangled.nixosModules.knot-rs
 
-              (kadachi-lib.createBackupConfiguration "tangled-knot" host {
+              (createBackupConfiguration "tangled-knot" host {
                 source_directories = filter (path: !isNestedInOtherPath path) backupPaths;
                 keep_daily = 7;
                 keep_weekly = 4;

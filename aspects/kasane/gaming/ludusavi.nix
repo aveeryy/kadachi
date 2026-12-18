@@ -1,4 +1,7 @@
 { kadachi-lib, ... }:
+let
+  inherit (kadachi-lib.backups) createBackupConfiguration;
+in
 {
   kasane.gaming._.ludusavi =
     { user, host }:
@@ -7,7 +10,7 @@
         { config, pkgs, ... }:
         {
           imports = [
-            (kadachi-lib.createBackupConfiguration "ludusavi-${user.userName}" host {
+            (createBackupConfiguration "ludusavi-${user.userName}" host {
               source_directories = [
                 config.home-manager.users."${user.userName}".services.ludusavi.settings.backup.path
               ];

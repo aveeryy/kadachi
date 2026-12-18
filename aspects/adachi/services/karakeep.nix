@@ -8,6 +8,8 @@ let
     singleton
     ;
 
+  inherit (kadachi-lib.backups) createBackupConfiguration;
+
   inherit (kadachi-lib.http)
     mkHttpServiceOptions
     mkNginxConfiguration
@@ -25,7 +27,7 @@ in
         { config, pkgs, ... }:
         {
           imports = [
-            (kadachi-lib.createBackupConfiguration "karakeep" host {
+            (createBackupConfiguration "karakeep" host {
               source_directories = singleton config.services.karakeep.extraEnvironment.DATA_DIR;
               keep_daily = 14;
               keep_monthly = 3;

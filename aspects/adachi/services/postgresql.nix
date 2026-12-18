@@ -1,4 +1,7 @@
 { kadachi-lib, ... }:
+let
+  inherit (kadachi-lib.backups) createBackupConfiguration;
+in
 {
   adachi.services._.postgresql =
     { host }:
@@ -7,7 +10,7 @@
         { pkgs, config, ... }:
         {
           imports = [
-            (kadachi-lib.createBackupConfiguration "postgresql" host {
+            (createBackupConfiguration "postgresql" host {
               postgresql_databases = [
                 {
                   name = "all";
