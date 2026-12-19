@@ -8,7 +8,7 @@
         {
           services.postgresql = {
             enable = true;
-            package = pkgs.postgresql_16;
+            package = pkgs.postgresql_19;
             enableTCPIP = true;
             settings.port = 5432;
             authentication = pkgs.lib.mkOverride 10 ''
