@@ -1226,11 +1226,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797578358,
-        "narHash": "sha256-5uXhGsnaLwjYzyA/priogyyZJJYVrleHi12SvOMWZN8=",
+        "lastModified": 1797647889,
+        "narHash": "sha256-4Mu5NvR1VvkSW+JsbzD06uypml7pFSeFfJS0R1DD3/o=",
         "ref": "refs/heads/main",
-        "rev": "a605aee5957e524e6ff9c84aff9154dccfd396df",
-        "revCount": 61,
+        "rev": "8be90351bd41e96c04473a091741bfed3d657eed",
+        "revCount": 62,
         "type": "git",
         "url": "ssh://forgejo@git.rcia.dev:2222/Avery/kadachi-secrets.git"
       },

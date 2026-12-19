@@ -72,6 +72,8 @@ in
               })
             ];
 
+            networking.firewall.allowedTCPPorts = singleton 1337;
+
             services = {
               tangled.knot-rs = {
                 enable = true;
@@ -83,11 +85,17 @@ in
                     admins = mkDefault (singleton atproto.did);
                     ssh_listen_addr = "0.0.0.0:1337";
                   };
+
                   atproto = {
                     inherit (atproto) plc_directory;
                   };
+
+                  acl.legacy_admin_secret_env = "KNOT_ADMIN_SECRET";
+
                   contact.email = host.services.email;
+
                   git.object_format = "sha1";
+
                   xrpc = {
                     trustedProxyHeader = "x-forwarded-for";
                     trustedProxies = [
@@ -107,10 +115,14 @@ in
             };
 
             sops = {
-              secrets."tangled/knot/master_key" = { };
+              secrets = {
+                "tangled/knot/master_key" = { };
+                "tangled/knot/admin_secret" = { };
+              };
               templates."tangled_knot.env" = {
                 content = ''
                   KNOT_MASTER_KEY=${config.sops.placeholder."tangled/knot/master_key"}
+                  KNOT_ADMIN_SECRET=${config.sops.placeholder."tangled/knot/admin_secret"}
                 '';
                 owner = config.services.tangled.knot-rs.user;
               };
