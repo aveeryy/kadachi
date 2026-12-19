@@ -45,7 +45,10 @@ in
           immich = {
             enable = true;
             settings = {
-              server.externalDomain = externalUrl;
+              server = {
+                externalDomain = externalUrl;
+                publicUsers = false;
+              };
               passkey = {
                 enabled = true;
                 domain = externalUrl;
