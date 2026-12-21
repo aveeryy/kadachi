@@ -10,7 +10,6 @@
       <kasane/desktop/awww>
       <kasane/desktop/hyprlock>
       <kasane/desktop/noctalia>
-      <kasane/services/syncthing>
       <kasane/desktop/umbriel>
       <kasane/programs/compressed-file-tools>
       <kasane/programs/disk-management>
@@ -21,6 +20,8 @@
       <kasane/programs/obsidian>
       <kasane/programs/xh>
       <kasane/programs/yaak>
+      <kasane/services/oo7>
+      <kasane/services/syncthing>
       <kasane/theme>
       <kasane/web-browsers/firefox>
     ];
