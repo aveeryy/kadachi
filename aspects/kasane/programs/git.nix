@@ -39,6 +39,7 @@
                   }
                 ];
               };
+              update.method = "never";
             };
           };
         };
