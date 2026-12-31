@@ -43,7 +43,10 @@
             enable = true;
             autoStart = true;
           };
-          steamos.useSteamOSConfig = true;
+          steamos = {
+            enableVendorMesa = lib.mkForce true;
+            useSteamOSConfig = true;
+          };
         };
 
         networking.networkmanager.enable = true;
@@ -52,6 +55,7 @@
 
         systemd.network.wait-online.enable = false;
       };
+
     provides = {
       cachyos-kernel = {
         includes = [ <adachi/system/cachyos-kernel> ];
