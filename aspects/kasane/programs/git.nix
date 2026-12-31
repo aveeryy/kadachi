@@ -28,7 +28,11 @@
             enable = true;
             enableZshIntegration = false;
             settings = {
-              gui.nerdFontsVersion = "3";
+              gui = {
+                language = "en";
+                nerdFontsVersion = "3";
+                separateStagedAndUnstagedFiles = false;
+              };
               git = {
                 autoFetch = false;
                 overrideGpg = true;
